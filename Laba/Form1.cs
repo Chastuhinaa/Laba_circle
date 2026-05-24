@@ -215,6 +215,60 @@ namespace Laba
             panelCanvas.Invalidate();
         }
 
+        
+        private void btnBenchmark_Click(object sender, EventArgs e)
+        {
+            int[] sizes = { 1000, 5000, 10000, 50000, 100000 };
+            int trials = 3; 
+            int w = panelCanvas.ClientSize.Width;
+            int h = panelCanvas.ClientSize.Height;
+            int margin = 30;
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine("ЕКСПЕРИМЕНТ: перевірка асимптотики O(N log N)");
+            sb.AppendLine(new string('-', 56));
+            sb.AppendLine(string.Format("{0,8} | {1,10} | {2,12} | {3,14}",
+                "N", "t, мс", "t/N, мкс", "t/(N·log N)"));
+            sb.AppendLine(new string('-', 56));
+
+            this.Cursor = Cursors.WaitCursor;
+            var pts = new List<PointD>();
+
+            foreach (int n in sizes)
+            {
+                double totalMs = 0;
+                for (int t = 0; t < trials; t++)
+                {
+                    pts.Clear();
+                    for (int i = 0; i < n; i++)
+                    {
+                        double sx = margin + rng.NextDouble() * (w - 2 * margin);
+                        double sy = margin + rng.NextDouble() * (h - 2 * margin);
+                        pts.Add(new PointD(sx, sy));
+                    }
+                    var sw = Stopwatch.StartNew();
+                    var solver = new SmallestEnclosingCircle();
+                    solver.Compute(pts);
+                    sw.Stop();
+                    totalMs += sw.Elapsed.TotalMilliseconds;
+                }
+                double avgMs = totalMs / trials;
+                double perPointUs = avgMs * 1000.0 / n;
+                double ratio = avgMs / (n * Math.Log(n) / Math.Log(2));
+                sb.AppendLine(string.Format("{0,8} | {1,10:F2} | {2,12:F3} | {3,14:F6}",
+                    n, avgMs, perPointUs, ratio));
+            }
+
+            this.Cursor = Cursors.Default;
+            sb.AppendLine(new string('-', 56));
+            sb.AppendLine();
+            sb.AppendLine("Якщо алгоритм має складність O(N log N),");
+            sb.AppendLine("остання колонка t/(N·log₂N) має бути приблизно сталою.");
+            sb.AppendLine("Це і є експериментальне підтвердження оцінки.");
+            MessageBox.Show(sb.ToString(), "Експеримент: складність",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void btnClear_Click(object sender, EventArgs e)
         {
             points.Clear();

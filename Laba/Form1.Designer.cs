@@ -29,6 +29,7 @@ namespace Laba
         private System.Windows.Forms.Button btnZoomOut;
         private System.Windows.Forms.Button btnFit;
         private System.Windows.Forms.Button btnWorst;
+        private System.Windows.Forms.Button btnBenchmark;
 
         private void InitializeComponent()
         {
@@ -47,6 +48,7 @@ namespace Laba
             this.btnZoomOut = new System.Windows.Forms.Button();
             this.btnFit = new System.Windows.Forms.Button();
             this.btnWorst = new System.Windows.Forms.Button();
+            this.btnBenchmark = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numN)).BeginInit();
             this.panelControls.SuspendLayout();
             this.SuspendLayout();
@@ -68,6 +70,7 @@ namespace Laba
             this.panelControls.Controls.Add(this.btnZoomOut);
             this.panelControls.Controls.Add(this.btnFit);
             this.panelControls.Controls.Add(this.btnWorst);
+            this.panelControls.Controls.Add(this.btnBenchmark);
             this.panelControls.Controls.Add(this.chkShowPoints);
             this.panelControls.Controls.Add(this.lblInfo);
             this.panelControls.Controls.Add(this.btnRun);
@@ -113,8 +116,17 @@ namespace Laba
             this.btnWorst.UseVisualStyleBackColor = true;
             this.btnWorst.Click += new System.EventHandler(this.btnWorst_Click);
 
+            // btnBenchmark
+            this.btnBenchmark.Location = new System.Drawing.Point(15, 145);
+            this.btnBenchmark.Name = "btnBenchmark";
+            this.btnBenchmark.Size = new System.Drawing.Size(180, 26);
+            this.btnBenchmark.Text = "Експеримент: складність";
+            this.btnBenchmark.BackColor = System.Drawing.Color.LightYellow;
+            this.btnBenchmark.UseVisualStyleBackColor = false;
+            this.btnBenchmark.Click += new System.EventHandler(this.btnBenchmark_Click);
+
             // btnRun
-            this.btnRun.Location = new System.Drawing.Point(15, 150);
+            this.btnRun.Location = new System.Drawing.Point(15, 180);
             this.btnRun.Name = "btnRun";
             this.btnRun.Size = new System.Drawing.Size(180, 40);
             this.btnRun.Text = "Знайти найменше коло";
@@ -123,7 +135,7 @@ namespace Laba
             this.btnRun.Click += new System.EventHandler(this.btnRun_Click);
 
             // btnClear
-            this.btnClear.Location = new System.Drawing.Point(15, 200);
+            this.btnClear.Location = new System.Drawing.Point(15, 225);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(180, 26);
             this.btnClear.Text = "Очистити";
@@ -134,7 +146,7 @@ namespace Laba
             this.chkShowPoints.AutoSize = true;
             this.chkShowPoints.Checked = true;
             this.chkShowPoints.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkShowPoints.Location = new System.Drawing.Point(15, 232);
+            this.chkShowPoints.Location = new System.Drawing.Point(15, 257);
             this.chkShowPoints.Name = "chkShowPoints";
             this.chkShowPoints.Size = new System.Drawing.Size(110, 17);
             this.chkShowPoints.Text = "Показувати точки";
@@ -142,7 +154,7 @@ namespace Laba
             this.chkShowPoints.CheckedChanged += new System.EventHandler(this.chkShowPoints_CheckedChanged);
 
             // btnZoomIn
-            this.btnZoomIn.Location = new System.Drawing.Point(15, 257);
+            this.btnZoomIn.Location = new System.Drawing.Point(15, 282);
             this.btnZoomIn.Name = "btnZoomIn";
             this.btnZoomIn.Size = new System.Drawing.Size(55, 28);
             this.btnZoomIn.Text = "+";
@@ -151,7 +163,7 @@ namespace Laba
             this.btnZoomIn.Click += new System.EventHandler(this.btnZoomIn_Click);
 
             // btnZoomOut
-            this.btnZoomOut.Location = new System.Drawing.Point(75, 257);
+            this.btnZoomOut.Location = new System.Drawing.Point(75, 282);
             this.btnZoomOut.Name = "btnZoomOut";
             this.btnZoomOut.Size = new System.Drawing.Size(55, 28);
             this.btnZoomOut.Text = "−";
@@ -160,7 +172,7 @@ namespace Laba
             this.btnZoomOut.Click += new System.EventHandler(this.btnZoomOut_Click);
 
             // btnFit
-            this.btnFit.Location = new System.Drawing.Point(135, 257);
+            this.btnFit.Location = new System.Drawing.Point(135, 282);
             this.btnFit.Name = "btnFit";
             this.btnFit.Size = new System.Drawing.Size(60, 28);
             this.btnFit.Text = "Вмістити";
@@ -168,7 +180,7 @@ namespace Laba
             this.btnFit.Click += new System.EventHandler(this.btnFit_Click);
 
             // lblInfo
-            this.lblInfo.Location = new System.Drawing.Point(12, 295);
+            this.lblInfo.Location = new System.Drawing.Point(12, 320);
             this.lblInfo.Name = "lblInfo";
             this.lblInfo.Size = new System.Drawing.Size(200, 320);
             this.lblInfo.Text = "Точок: 0";
